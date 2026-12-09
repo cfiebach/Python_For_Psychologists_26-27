@@ -539,13 +539,14 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indentation-for-loops">Indentation, for loops</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-conditionals">if conditionals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#while-loops">while loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-loop-over-a-dictionary">How to loop over a dictionary?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#very-important-functions-local-vs-global-variables"><strong>Very important</strong>: functions &amp; <code class="docutils literal notranslate"><span class="pre">local</span></code> vs. <code class="docutils literal notranslate"><span class="pre">global</span></code> variables</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-docstring">The <code class="docutils literal notranslate"><span class="pre">docstring</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#positional-vs-keyword-arguments">Positional vs. keyword arguments</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-values">Default values</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#let-s-quickly-talk-about-function-names">Let’s quickly talk about function names…</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#argument-unpacking-with-args-and-kwargs">Argument unpacking with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">*kwargs</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#argument-unpacking-with-args-and-kwargs">Argument unpacking with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4-1">Exercise 4.1</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4-2">Exercise 4.2</a></li>
 </ul>
@@ -670,18 +671,19 @@ document.write(`
 <span class="n">stimuli</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">21</span><span class="p">))</span>
 <span class="n">hands</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]</span>
 <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">output_dict</span> <span class="o">=</span> <span class="p">{}</span>
 
 <span class="k">for</span> <span class="n">cond</span> <span class="ow">in</span> <span class="n">conditions</span><span class="p">:</span>
-    
+
     <span class="k">for</span> <span class="n">stim</span> <span class="ow">in</span> <span class="n">stimuli</span><span class="p">:</span>
 
         <span class="k">for</span> <span class="n">hand</span> <span class="ow">in</span> <span class="n">hands</span><span class="p">:</span>
             <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">counter</span><span class="p">,</span> <span class="n">cond</span><span class="p">,</span> <span class="n">stim</span><span class="p">,</span> <span class="n">hand</span><span class="p">)</span>
-            <span class="c1">#output_list = [cond, stim, hand]</span>
-            <span class="c1">#output_dict = {counter: output_list}</span>
+            <span class="n">output_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">cond</span><span class="p">,</span> <span class="n">stim</span><span class="p">,</span> <span class="n">hand</span><span class="p">]</span>
+            <span class="n">output_dict</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">output_list</span>
             
-<span class="c1">#print(output_dict)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">output_dict</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -715,6 +717,69 @@ document.write(`
 <h2>while loops<a class="headerlink" href="#while-loops" title="Permalink to this heading">#</a></h2>
 <p>In what situations would we prefer a <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">loop</span></code> over a <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">loop</span></code>?</p>
 <br>
+<p>Note: A while loop would for example be inefficient code for iterating over a list:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">conditions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cond_a"</span><span class="p">,</span> <span class="s2">"cond_b"</span><span class="p">,</span> <span class="s2">"cond_c"</span><span class="p">,</span> <span class="s2">"cond_d"</span><span class="p">]</span>
+
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">conditions</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">conditions</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</section>
+<section id="how-to-loop-over-a-dictionary">
+<h2>How to loop over a dictionary?<a class="headerlink" href="#how-to-loop-over-a-dictionary" title="Permalink to this heading">#</a></h2>
+<p>There are multiple ways, depending what you want …</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cond_a"</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span> <span class="s2">"cond_b"</span><span class="p">:</span> <span class="mi">634</span><span class="p">,</span> <span class="s2">"cond_c"</span><span class="p">:</span> <span class="mi">587</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">cond</span> <span class="ow">in</span> <span class="n">rts</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">rts</span><span class="p">[</span><span class="n">cond</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>This was the default … Looping over the dictionary itself gives you its <code class="docutils literal notranslate"><span class="pre">keys</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">If</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">do</span> <span class="n">this</span> <span class="n">more</span> <span class="n">explicitly</span><span class="p">:</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">cond</span> <span class="ow">in</span> <span class="n">rts</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To iterate over the dictionary and get the <code class="docutils literal notranslate"><span class="pre">value</span></code> for each <code class="docutils literal notranslate"><span class="pre">key</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">rt</span> <span class="ow">in</span> <span class="n">rts</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">rt</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To iterate over the dictionary and get both infos, you can use <code class="docutils literal notranslate"><span class="pre">.items()</span></code>which returns (key, value)-pairs, and <code class="docutils literal notranslate"><span class="pre">cond,</span> <span class="pre">rt</span></code> unpacks each pair into two variables. This is a bit more sophisticated, but may be useful in different situations:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">cond</span><span class="p">,</span> <span class="n">rt</span> <span class="ow">in</span> <span class="n">rts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cond</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">rt</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p><strong>Thanks for taking the time to go through this recap!</strong></p>
 <p><img alt="image.png" src="https://media2.giphy.com/media/l1TqF9rA0bcKiRSQsT/giphy.gif?cid=790b7611959a95103f8a4a983b25e8a44cb2bd2aebe9145b&amp;rid=giphy.gif&amp;ct=g" /></p>
 <center><a href="https://giphy.com/gifs/CBSAllAccess-cbs-beverly-hills-90210-episode-107-l1TqF9rA0bcKiRSQsT">via GIPHY</a></center>
@@ -761,6 +826,11 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hello world
+</pre></div>
+</div>
+</div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">function</span></code> above does not take any <code class="docutils literal notranslate"><span class="pre">arguments</span></code> (which would be given to the funciton in the brackets) but only executes the <code class="docutils literal notranslate"><span class="pre">code</span></code> within. As there is also no explicit <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">statement</span></code> (compare above) the function will simply return <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <p>Let’s check that. To access the <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">value</span></code> of a <code class="docutils literal notranslate"><span class="pre">function</span></code>, you simply <code class="docutils literal notranslate"><span class="pre">assign</span></code> the <code class="docutils literal notranslate"><span class="pre">function</span></code> to a <code class="docutils literal notranslate"><span class="pre">variable</span></code>, as we learned above and in the previous sessions.</p>
@@ -770,10 +840,20 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hello world
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">greetings</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>None
 </pre></div>
 </div>
 </div>
@@ -799,11 +879,34 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>25
+27
+</pre></div>
+</div>
+</div>
 </div>
 <p>So when defining the function, we use placeholder variables in the code block, and we define them in the parentheses of the function call. By doing so, we can give <code class="docutils literal notranslate"><span class="pre">input</span> <span class="pre">arguments</span></code> when calling the function. These <code class="docutils literal notranslate"><span class="pre">input</span> <span class="pre">arguments</span></code> then take the place of the placeholder variables (here <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span></code>) we used when we initially defined our funtion. What happens if our input arguments are of a different variable type then expected in the function body?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">calc_power</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="s1">'two'</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">141</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="nb">print</span><span class="p">(</span><span class="n">calc_power</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="s1">'two'</span><span class="p">))</span>
+
+<span class="nn">Cell In[137], line 4,</span> in <span class="ni">calc_power</span><span class="nt">(x, p)</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span><span class="w"> </span><span class="nf">calc_power</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="c1"># x is our base</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="c1"># p is our exponent</span>
+<span class="ne">----&gt; </span><span class="mi">4</span>     <span class="n">power</span> <span class="o">=</span> <span class="n">x</span> <span class="o">**</span> <span class="n">p</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="k">return</span> <span class="n">power</span>
+
+<span class="ne">TypeError</span>: unsupported operand type(s) for ** or pow(): 'int' and 'str'
 </pre></div>
 </div>
 </div>
@@ -813,6 +916,16 @@ Somewhat intimidating, right? Let's check the different components in further de
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">calc_power</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">142</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="nb">print</span><span class="p">(</span><span class="n">calc_power</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+
+<span class="ne">TypeError</span>: calc_power() missing 1 required positional argument: 'p'
 </pre></div>
 </div>
 </div>
@@ -826,6 +939,11 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>25
+</pre></div>
+</div>
+</div>
 </div>
 <p>These were all simple examples, however, we can also put more complex <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">blocks</span></code> into a <code class="docutils literal notranslate"><span class="pre">function</span></code>.</p>
 <p>Let’s define a function that tells us if a certain <code class="docutils literal notranslate"><span class="pre">input</span> <span class="pre">argument</span></code> is larger than another <code class="docutils literal notranslate"><span class="pre">input</span> <span class="pre">argument</span></code> or if they are equal, and returns the larger value.</p>
@@ -834,14 +952,16 @@ Somewhat intimidating, right? Let's check the different components in further de
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_maximum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
     <span class="n">maximum</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span> <span class="n">a</span><span class="p">,</span> <span class="s1">'is maximum'</span><span class="p">)</span>
+        <span class="c1">#print( a, 'is maximum')</span>
         <span class="n">maximum</span> <span class="o">=</span> <span class="n">a</span>
     <span class="k">elif</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s1">'is equal to'</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="c1">#print(a, 'is equal to', b)</span>
         <span class="n">maximum</span> <span class="o">=</span> <span class="n">a</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="s1">'is maximum'</span><span class="p">)</span>
+        
         <span class="n">maximum</span> <span class="o">=</span> <span class="n">b</span>
+        <span class="c1">#print(maximum, 'ist der groessere Wert')</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">maximum</span><span class="p">,</span> <span class="s1">'ist der groessere Wert'</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">maximum</span>
 </pre></div>
 </div>
@@ -851,7 +971,7 @@ Somewhat intimidating, right? Let's check the different components in further de
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># directly pass literal values</span>
-<span class="n">maximum</span> <span class="o">=</span> <span class="n">get_maximum</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">maximal</span> <span class="o">=</span> <span class="n">get_maximum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -859,7 +979,12 @@ Somewhat intimidating, right? Let's check the different components in further de
 <p>and that value is now stored in our variable called maximum for future use</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">maximum</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">maximal</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5
 </pre></div>
 </div>
 </div>
@@ -871,7 +996,12 @@ Somewhat intimidating, right? Let's check the different components in further de
 <span class="n">y</span> <span class="o">=</span> <span class="mi">7</span>
 
 <span class="c1"># pass variables as arguments</span>
-<span class="n">maximum</span> <span class="o">=</span> <span class="n">get_maximum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">maximum</span> <span class="o">=</span> <span class="n">get_maximum</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7 is equal to 7
 </pre></div>
 </div>
 </div>
@@ -903,6 +1033,11 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(25, 125, 625)
+</pre></div>
+</div>
+</div>
 </div>
 <p>Do you remember what a <code class="docutils literal notranslate"><span class="pre">tuple</span></code> is (for example, as opposed to a <code class="docutils literal notranslate"><span class="pre">list</span></code>)? If not, have a quick look at <code class="docutils literal notranslate"><span class="pre">Introduction</span> <span class="pre">to</span> <span class="pre">Python</span> <span class="pre">-</span> <span class="pre">Part</span> <span class="pre">II</span></code>, where <code class="docutils literal notranslate"><span class="pre">tuples</span></code> were introduced!</p>
 <p>As you see, your <code class="docutils literal notranslate"><span class="pre">output</span> <span class="pre">variable</span></code> <code class="docutils literal notranslate"><span class="pre">powers</span></code> is a <code class="docutils literal notranslate"><span class="pre">tuple</span></code> that contains the <code class="docutils literal notranslate"><span class="pre">output</span> <span class="pre">values</span></code> of the <code class="docutils literal notranslate"><span class="pre">function</span></code>. We can however, split this <code class="docutils literal notranslate"><span class="pre">tuple</span></code> directly into the specific <code class="docutils literal notranslate"><span class="pre">values</span></code>. This can help to make your <code class="docutils literal notranslate"><span class="pre">code</span></code> more readable. Make sure to speficy the same number of variables to assign to as values your return statements provide. Makes sense?</p>
@@ -910,6 +1045,11 @@ Somewhat intimidating, right? Let's check the different components in further de
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x4</span> <span class="o">=</span> <span class="n">calc_powers</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">x3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>125
 </pre></div>
 </div>
 </div>
@@ -937,11 +1077,22 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>50
+</pre></div>
+</div>
+</div>
 </div>
 <p>Now we call our function, which takes the <code class="docutils literal notranslate"><span class="pre">x</span></code> that we’ve just defined outside of the function as an <code class="docutils literal notranslate"><span class="pre">input</span></code></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">func</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x is 50
+Changed local x to 25.0
 </pre></div>
 </div>
 </div>
@@ -954,6 +1105,11 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>50
+</pre></div>
+</div>
+</div>
 </div>
 <p>So the function-internal <code class="docutils literal notranslate"><span class="pre">x</span></code> variable and the externally defined <code class="docutils literal notranslate"><span class="pre">x</span></code> variable are to different instances.</p>
 <p>To change our so-called <code class="docutils literal notranslate"><span class="pre">global</span></code> variable (the variable defined outside of the function), we could implement a <code class="docutils literal notranslate"><span class="pre">return</span></code> statement as shown above and assign the function output to the <code class="docutils literal notranslate"><span class="pre">x</span></code> variable.</p>
@@ -963,15 +1119,21 @@ Somewhat intimidating, right? Let's check the different components in further de
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">50</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">():</span>
-    <span class="k">global</span> <span class="n">x</span>
+    <span class="k">global</span> <span class="n">w</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s1">'x is'</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="mi">2</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">'Changed global x to'</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="c1">#print('x is', z)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Changed global x to'</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
 
 <span class="n">func</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Value of x outside of function now is'</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Value of x outside of function now is'</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Changed global x to 10
+Value of x outside of function now is 10
 </pre></div>
 </div>
 </div>
@@ -1000,6 +1162,16 @@ Somewhat intimidating, right? Let's check the different components in further de
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">func_with_docstring</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on function func_with_docstring in module __main__:
+
+func_with_docstring(s)
+    Print a string 's' and tell how many characters it has    
+    :param s (string): input string of any length
+    :returns: None
 </pre></div>
 </div>
 </div>
@@ -1046,12 +1218,22 @@ Somewhat intimidating, right? Let's check the different components in further de
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
+</pre></div>
+</div>
+</div>
 </div>
 <p>The input in the function is <strong>positionally</strong> defined. Hence, the first parameter represents <code class="docutils literal notranslate"><span class="pre">x</span></code> and the second <code class="docutils literal notranslate"><span class="pre">power</span></code>. (You can test this by swapping the order of the two numbers - it will change the result of the function call …) But does this really tell you what is happening, just from reading the <code class="docutils literal notranslate"><span class="pre">function</span></code>?
 We can increase readability by calling the <code class="docutils literal notranslate"><span class="pre">parameters</span></code> by their names:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">calc_power</span><span class="p">(</span><span class="n">power</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
 </pre></div>
 </div>
 </div>
@@ -1078,6 +1260,11 @@ We can increase readability by calling the <code class="docutils literal notrans
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
+</pre></div>
+</div>
+</div>
 </div>
 <p><em>Remember that above, we received an error when passing only one argument into the function! Now, this is ok, because the second argument has a <code class="docutils literal notranslate"><span class="pre">default</span> <span class="pre">value</span></code>.</em></p>
 <p>Such <code class="docutils literal notranslate"><span class="pre">default</span> <span class="pre">values</span></code> are especially useful for <code class="docutils literal notranslate"><span class="pre">functions</span></code> that take a lot of <code class="docutils literal notranslate"><span class="pre">arguments</span></code>, as it reduces the amount of <code class="docutils literal notranslate"><span class="pre">arguments</span></code> that you have to pass to the <code class="docutils literal notranslate"><span class="pre">function</span></code>.</p>
@@ -1091,6 +1278,14 @@ We can increase readability by calling the <code class="docutils literal notrans
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calc_power</span><span class="p">(</span><span class="n">power</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">x</span> <span class="o">**</span> <span class="n">power</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">188</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calc_power</span><span class="p">(</span><span class="n">power</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+                            <span class="o">^</span>
+<span class="ne">SyntaxError</span>: non-default argument follows default argument
 </pre></div>
 </div>
 </div>
@@ -1110,7 +1305,7 @@ We can increase readability by calling the <code class="docutils literal notrans
 <br>
 </section>
 <section id="argument-unpacking-with-args-and-kwargs">
-<h3>Argument unpacking with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">*kwargs</span></code><a class="headerlink" href="#argument-unpacking-with-args-and-kwargs" title="Permalink to this heading">#</a></h3>
+<h3>Argument unpacking with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code><a class="headerlink" href="#argument-unpacking-with-args-and-kwargs" title="Permalink to this heading">#</a></h3>
 <p>Sometimes functions need to accept arbitrary/unknown arguments.</p>
 <p>Python handles this elegantly via the <code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">**</span></code> conventions:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>- `*args`: a list of all unassigned `positional` arguments is assigned to the name `args`
@@ -1137,11 +1332,23 @@ We can increase readability by calling the <code class="docutils literal notrans
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Arguments: ([1, 2, 3], [3, 4, 5], '17', 'float')
+Keyword arguments: {}
+</pre></div>
+</div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> does much the same, except it allows us to pass any number of <code class="docutils literal notranslate"><span class="pre">keyword</span> <span class="pre">-</span> <span class="pre">value</span> <span class="pre">pairs</span></code> as arguments to a function, so:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_args_and_kwargs</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Michael'</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'017xxx'</span><span class="p">,</span> <span class="n">adress</span><span class="o">=</span><span class="s1">'5G.103'</span><span class="p">,</span> <span class="n">e_mail</span><span class="o">=</span><span class="s1">'ernst@psych'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Arguments: ()
+Keyword arguments: {'name': 'Michael', 'number': '017xxx', 'adress': '5G.103', 'e_mail': 'ernst@psych'}
 </pre></div>
 </div>
 </div>
@@ -1157,6 +1364,14 @@ We can increase readability by calling the <code class="docutils literal notrans
 
 <span class="n">args</span> <span class="o">=</span> <span class="n">return_args</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="mi">7</span><span class="p">,</span> <span class="s1">'str'</span><span class="p">)</span>
 <span class="nb">type</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Args: ([1, 2, 3], 7, 'str')
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tuple
 </pre></div>
 </div>
 </div>
@@ -1176,6 +1391,13 @@ We can increase readability by calling the <code class="docutils literal notrans
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">return_kwargs</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Aylin'</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'017xxx'</span><span class="p">,</span> <span class="n">e_mail</span><span class="o">=</span><span class="s1">'kallmayer@psych'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>kwargs: {'name': 'Aylin', 'number': '017xxx', 'e_mail': 'kallmayer@psych'}
+{'name': 'Aylin', 'number': '017xxx', 'e_mail': 'kallmayer@psych'}
+&lt;class 'dict'&gt;
 </pre></div>
 </div>
 </div>
@@ -1214,6 +1436,30 @@ We can increase readability by calling the <code class="docutils literal notrans
 <span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>def mean(data):
+    """Return the sample arithmetic mean of data.
+
+    &gt;&gt;&gt; mean([1, 2, 3, 4, 4])
+    2.8
+
+    &gt;&gt;&gt; from fractions import Fraction as F
+    &gt;&gt;&gt; mean([F(3, 7), F(1, 21), F(5, 3), F(1, 3)])
+    Fraction(13, 21)
+
+    &gt;&gt;&gt; from decimal import Decimal as D
+    &gt;&gt;&gt; mean([D("0.5"), D("0.75"), D("0.625"), D("0.375")])
+    Decimal('0.5625')
+
+    If ``data`` is empty, StatisticsError will be raised.
+    """
+    T, total, n = _sum(data)
+    if n &lt; 1:
+        raise StatisticsError('mean requires at least one data point')
+    return _convert(total / n, T)
 </pre></div>
 </div>
 </div>
@@ -1309,13 +1555,14 @@ We can increase readability by calling the <code class="docutils literal notrans
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indentation-for-loops">Indentation, for loops</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-conditionals">if conditionals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#while-loops">while loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-loop-over-a-dictionary">How to loop over a dictionary?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#very-important-functions-local-vs-global-variables"><strong>Very important</strong>: functions &amp; <code class="docutils literal notranslate"><span class="pre">local</span></code> vs. <code class="docutils literal notranslate"><span class="pre">global</span></code> variables</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-docstring">The <code class="docutils literal notranslate"><span class="pre">docstring</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#positional-vs-keyword-arguments">Positional vs. keyword arguments</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-values">Default values</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#let-s-quickly-talk-about-function-names">Let’s quickly talk about function names…</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#argument-unpacking-with-args-and-kwargs">Argument unpacking with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">*kwargs</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#argument-unpacking-with-args-and-kwargs">Argument unpacking with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4-1">Exercise 4.1</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4-2">Exercise 4.2</a></li>
 </ul>
