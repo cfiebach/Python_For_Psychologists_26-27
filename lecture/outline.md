@@ -23,8 +23,8 @@ The optimistic schedule below may be subject of change, dependent on time constr
 | 19/11/2026 | No in person session! Introductory Session V: Intro to Python Part III | 24/11/2026 |
 | 26/11/2026 | Introductory Session VI - Recap and Intro to Python Part IV | 02/12/2026 |
 | 04/12/2026 | Running Experiments in Python with PsychoPy  (Michael Ernst) | 12/01/2027 |
-| 11/12/2026 | no in person meeting   | no assignment |
-| 18/12/2026 | A: PsychoPy Recap; B: Version control with git & github (Michael Ernst)   | no assignment |
+| 10/12/2026 | no in person meeting   | no assignment |
+| 17/12/2026 | A: PsychoPy Recap; B: Version control with git & github (Michael Ernst)   | no assignment |
 | 14/01/2027 | Data Visualization & Data Analysis in Python (Michael Ernst)| TBA |
 | 21/01/2027 | Python programming & AI (Michael Ernst) | TBA  |
 | 28/01/2027 | End of Term Assignment (Modulpruefung) |  |
