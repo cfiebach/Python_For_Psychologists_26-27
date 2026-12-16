@@ -499,14 +499,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-things">General things</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-software">Required software</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#some-quick-general-notes-on-instructions">Some quick general notes on instructions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-anaconda">Installing Anaconda</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#os-specific-installation-instructions">OS-specific installation instructions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-packages">Python Packages</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modern-web-browser">Modern web browser</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-software">Required software</a></li>
 </ul>
             </nav>
         </div>
@@ -520,217 +513,19 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="version-control-with-git">
 <h1>Version Control with Git<a class="headerlink" href="#version-control-with-git" title="Permalink to this heading">#</a></h1>
-<p>test</p>
-<p>There are a few things you need to get working on your computer in order to follow this course. However, don’t worry as it’s all gonna be <a class="reference internal" href="#"><span class="xref myst">open source</span></a>, won’t require a lot of storage and will be explained in detail.</p>
-<p>In general getting <code class="docutils literal notranslate"><span class="pre">Python</span></code> &amp; friends to work reliably on your machine is going to be very beneficial. This holds true for the course but also beyond. The following tools focusing on open and reproducible (neuro-/data-) science) will therefore not only be necessary for this course, but may allow you to build an “everyday” research workflow around them, for example when writing your Master’s thesis. This even applies if you won’t continue with <code class="docutils literal notranslate"><span class="pre">python</span></code> (we certainly hope you do) and instead work with <code class="docutils literal notranslate"><span class="pre">R</span></code> (of course also cool), <code class="docutils literal notranslate"><span class="pre">matlab</span></code> (weeeeeeeell…) or what have you.</p>
-<p>You’ll find the (hopefully) comprehensive set of install instructions below. We first focus on just two core pieces of software, and may at later points potentially add more.</p>
-<p>Don’t worry, you got this!</p>
+<p>Version control with git is a core step towards reproducible scientific computing, and this also makes sense in psychology and neuroscience. <code class="docutils literal notranslate"><span class="pre">git</span></code> and <code class="docutils literal notranslate"><span class="pre">github</span></code> are widely used by programmers and data analyssts, and so in this session, we will also have a closer look at these version control trools.</p>
 <p><img alt="logo" src="https://external-preview.redd.it/ppe1ehTd51d4XuJR5XNXTP5-wDTT6iUGUQXBVvVbYEw.gif?width=480&amp;format=mp4&amp;s=605a1538daaa2d0ca5c7d8ade1f8f840a943a0aa" /><br />
 <sub><sup><sub><sup><a class="reference external" href="https://external-preview.redd.it/ppe1ehTd51d4XuJR5XNXTP5-wDTT6iUGUQXBVvVbYEw.gif?width=480&amp;amp;format=mp4&amp;amp;s=605a1538daaa2d0ca5c7d8ade1f8f840a943a0aa">https://external-preview.redd.it/ppe1ehTd51d4XuJR5XNXTP5-wDTT6iUGUQXBVvVbYEw.gif?width=480&amp;format=mp4&amp;s=605a1538daaa2d0ca5c7d8ade1f8f840a943a0aa</a></sup></sub></sup></sub></p>
 <section id="general-things">
 <h2>General things<a class="headerlink" href="#general-things" title="Permalink to this heading">#</a></h2>
-<p>There are a few computing requirements for the course that are absolutely necessary (beyond the few software packages you should install, described below):</p>
-<ol class="arabic simple">
-<li><p>You must have administrator access to your computer (i.e., you must be able to install things yourself without requesting IT approval).</p></li>
-<li><p>You should have at least 20 GB of free disk space on your computer (but we would recommend more, to be safe).</p></li>
-<li><p>If you are using Windows you must be using Windows 10/11; Windows 7 and 8 will not be sufficient for this course. Note that on private computers, Windows 10 has security updates until October 2027, but at some point, it has to be upgraded to Windows 11.</p></li>
-</ol>
-<p>If you foresee any of these being a problem please reach out to one of the instructors and enquire what steps you can take to ensure your setup is ready for the course.</p>
+<p><code class="docutils literal notranslate"><span class="pre">git</span></code> is a free, distributed <code class="docutils literal notranslate"><span class="pre">version</span> <span class="pre">control</span></code> system and <code class="docutils literal notranslate"><span class="pre">github</span></code> is a collaboration platform that hosts git. Admittedly, <code class="docutils literal notranslate"><span class="pre">github</span></code> was purchased by Microsoft a few years ago, so one can question how free it is in the end, but the majority of users still work with <code class="docutils literal notranslate"><span class="pre">github</span></code>, and so will we do.</p>
 </section>
 <section id="required-software">
 <h2>Required software<a class="headerlink" href="#required-software" title="Permalink to this heading">#</a></h2>
-<p><strong>Please wait with installation until you get a final OK from our side by E-Mail!!!</strong></p>
-<p>To get the most out of the course, we ask that you to install the following software (software/things in () are not entirely necessary but definitely great to have):</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">3</span></code> (see below - suggested via Anaconda)</p></li>
-<li><p>A remote-capable text editor, also called IDE or integrative development environment, for example  spyder (contained in Anaconda, see below), <a class="reference external" href="https://www.jetbrains.com/pycharm/"><code class="docutils literal notranslate"><span class="pre">PyCharm</span></code></a>, or <a class="reference external" href="https://code.visualstudio.com"><code class="docutils literal notranslate"><span class="pre">VSCode</span></code></a></p></li>
-<li><p>A <code class="docutils literal notranslate"><span class="pre">modern</span> <span class="pre">web-browser</span></code>. Unfortunately, macOS users may want to have a different browser besides ‘Safari’ (at least as of 2025), like ‘Firefox’ or ‘Chrome’.</p></li>
-</ul>
-<p>The primary way we suggest is to install the <a class="reference external" href="https://www.anaconda.com/docs/getting-started/main"><code class="docutils literal notranslate"><span class="pre">Anaconda</span> <span class="pre">Distribution</span></code></a>. Anconda makes life quite easy: It includes python3, as well as hundreds of data science standard packages. It brings everything you need for this course - including <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">notebooks</span></code> and a graphical IDE, called <code class="docutils literal notranslate"><span class="pre">spyder</span></code>. After installing Anaconda, all these can be opened from a central window, the <code class="docutils literal notranslate"><span class="pre">Anaconda</span> <span class="pre">Navigator</span></code>. To be on the save side, you should have around 10 GB free on your computer to go this route. (To test this, I have just installed Anaconda on a 7 or 8 year old Windows 10 laptop. During installation, it asked for around 6 GB of free disk space, the Anaconda folder on my computer now has the sizee 5.05 GB.)</p>
-<p>A more lightweight variant is the installation via <a class="reference external" href="https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda#miniconda"><code class="docutils literal notranslate"><span class="pre">Miniconda</span></code></a>. <code class="docutils literal notranslate"><span class="pre">miniconda</span></code> is a frequently used system in scientific computing that contains <code class="docutils literal notranslate"><span class="pre">python</span></code> and <code class="docutils literal notranslate"><span class="pre">conda</span></code>as package management system. It is an efficient way of keeping your software packages up to date and of managing the environment in which you conduct scientific computing (like data analysis), but does not yet include a graphical IDE or specific packages. According to the provider, it only uses around 1 GB or so on your computer (but see below). Packages that we will use have to be installed manually via the command line - but this is also not difficult. <code class="docutils literal notranslate"><span class="pre">PyCharm</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">powerful</span> <span class="pre">user</span> <span class="pre">interface,</span> <span class="pre">in</span> <span class="pre">which</span> <span class="pre">we</span> <span class="pre">can</span> <span class="pre">run</span> <span class="pre">interactive</span> <span class="pre">python</span> <span class="pre">notebooks</span> <span class="pre">but</span> <span class="pre">which</span> <span class="pre">also</span> <span class="pre">provides</span> <span class="pre">us</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">terminal</span> <span class="pre">window</span> <span class="pre">through</span> <span class="pre">which</span> <span class="pre">we</span> <span class="pre">can</span> <span class="pre">do</span> <span class="pre">other</span> <span class="pre">things</span> <span class="pre">like</span> <span class="pre">installing</span> <span class="pre">packages</span> <span class="pre">or</span> <span class="pre">managing</span> <span class="pre">our</span> <span class="pre">computing</span> <span class="pre">environment.</span> <span class="pre">(</span></code>spyder<code class="docutils literal notranslate"><span class="pre">provides</span> <span class="pre">us</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">same</span> <span class="pre">features,</span> <span class="pre">if</span> <span class="pre">installing</span></code>Anaconda`.)</p>
-<p>Here is some info on the <a class="reference external" href="https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda"><code class="docutils literal notranslate"><span class="pre">difference</span> <span class="pre">between</span> <span class="pre">Anaconda</span> <span class="pre">and</span> <span class="pre">miniconda</span></code></a>. <em>And here is an automatically generated estimate of the storage space that our installations will require on your system:</em></p>
-<div class="pst-scrollable-table-container"><table class="colwidths-auto table">
-<thead>
-<tr class="row-odd"><th class="head"><p>OS</p></th>
-<th class="head"><p>(a) Miniconda + PyCharm + numpy, scipy, pandas, matplotlib, seaborn</p></th>
-<th class="head"><p>(b) Anaconda (packages included, w/out PyCharm)</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>Windows</strong></p></td>
-<td><p>ca. 2,5-3,5 GB (Miniconda ~0,5 GB + Pakete ~1 GB + PyCharm ~1-1,5 GB)</p></td>
-<td><p>ca. 4-5 GB</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>macOS</strong></p></td>
-<td><p>ca. 2,5-3,5 GB (Miniconda ~0,5 GB + Pakete ~1 GB + PyCharm ~1-1,5 GB)</p></td>
-<td><p>ca. 4-5 GB</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Linux</strong></p></td>
-<td><p>ca. 2,5-3,5 GB (Miniconda ~0,5 GB + Pakete ~1 GB + PyCharm ~1-1,5 GB)</p></td>
-<td><p>ca. 4,5-6 GB</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>If you already have any of the above software tools/packages installed (what are you even doing here?), or are confident you’ll be able to install them by the time the course starts, or a have enough programming experience that you have alternative installations with similar functionality, you can use these.</p>
-<p>There are a number of further software that may become relevant in the next weeks, but do not have to be installed right now. These influde:</p>
-<ul class="simple">
-<li><p>Specific python packages, e.g., <code class="docutils literal notranslate"><span class="pre">numpy</span></code> or <code class="docutils literal notranslate"><span class="pre">scipy</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">PsychoPy</span></code> stand-alone ìnstallation.</p></li>
-<li><p>Most likely <a class="reference external" href="https://discord.com/"><code class="docutils literal notranslate"><span class="pre">Discord</span></code></a> for communication purposes.</p></li>
-<li><p>Most likely <a class="reference external" href="https://discord.com/"><code class="docutils literal notranslate"><span class="pre">Discord</span></code></a> for communication purposes.</p></li>
-<li><p>A command-line shell: <a class="reference external" href="https://www.gnu.org/software/bash/"><code class="docutils literal notranslate"><span class="pre">Bash</span></code></a>, already included in macOS and LINUX, and under windows probably best to use ‘gitbash’, which comes with the ‘Git for Windows’ package, see next bullet point.</p></li>
-<li><p>A version control system: <a class="reference external" href="https://git-scm.com/"><code class="docutils literal notranslate"><span class="pre">Git</span></code></a>.</p></li>
-<li><p>A <a class="reference external" href="https://github.com/"><code class="docutils literal notranslate"><span class="pre">GitHub</span></code></a> account.</p></li>
-</ul>
-<p>The rest of this page provides more detail on installation procedures if you want to use <code class="docutils literal notranslate"><span class="pre">miniconda</span></code> as Python environment, rather than <code class="docutils literal notranslate"><span class="pre">Anaconda</span></code>, with separate instructions for each of the three major operating systems (<code class="docutils literal notranslate"><span class="pre">Windows</span></code>, <code class="docutils literal notranslate"><span class="pre">Mac</span> <span class="pre">OS</span></code>, and <code class="docutils literal notranslate"><span class="pre">Linux</span></code>).</p>
-<section id="some-quick-general-notes-on-instructions">
-<h3>Some quick general notes on instructions<a class="headerlink" href="#some-quick-general-notes-on-instructions" title="Permalink to this heading">#</a></h3>
-<ul class="simple">
-<li><p>There is no difference between <code class="docutils literal notranslate"><span class="pre">Enter</span></code> and <code class="docutils literal notranslate"><span class="pre">Return</span></code> in these instructions, so just press whatever the equivalent on your keyboard is whenever one is stated</p></li>
-<li><p>If you already have some of these things installed on your computer that should (theoretically) be okay.</p></li>
-<li><p>Having multiple different <code class="docutils literal notranslate"><span class="pre">Python</span></code> installations on your computer can lead to frustrating issues that are very difficult to debug. Thus, if you have already installed <code class="docutils literal notranslate"><span class="pre">Python</span></code> via some other application (not <code class="docutils literal notranslate"><span class="pre">Miniconda</span></code>/<code class="docutils literal notranslate"><span class="pre">Anaconda</span></code>), it’s strongly encouraged to uninstall it before following the instructions below. Alternatively, you should (be able to) assure that the basic needed functionality works in your setup. At the moment, this primarily involves running python interactively in jupyter notebooks.</p></li>
-</ul>
-</section>
-<section id="installing-anaconda">
-<h3>Installing Anaconda<a class="headerlink" href="#installing-anaconda" title="Permalink to this heading">#</a></h3>
-<p>Go to the <a class="reference external" href="https://www.anaconda.com/download"><code class="docutils literal notranslate"><span class="pre">download</span> <span class="pre">page</span></code></a>. Choose the right side (Build with Python) but <strong>DO NOT</strong> click the green button (Get Started with Anaconda Distribution) but rather hit the small link below it: <code class="docutils literal notranslate"><span class="pre">Skip</span> <span class="pre">to</span> <span class="pre">download</span></code>! From here, everything should be self-explanatory.</p>
-<p>To check if the installation works, open <code class="docutils literal notranslate"><span class="pre">Anaconda</span></code>. You should see the <code class="docutils literal notranslate"><span class="pre">Anaconda</span> <span class="pre">Navigator</span></code>:</p>
-<a class="reference internal image-reference" href="_images/pfep_anaconda_1_navig.jpeg"><img alt="Screenshot Anaconda Navigator" src="_images/pfep_anaconda_1_navig.jpeg" style="width: 700px;" /></a>
-<p>There, click on <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">Notebook</span></code>. Your browser should open a new window:</p>
-<a class="reference internal image-reference" href="_images/pfep_anaconda_2_nb_browser.jpeg"><img alt="Screenshot jupyter Notebook in Browser Window" src="_images/pfep_anaconda_2_nb_browser.jpeg" style="width: 700px;" /></a>
-<p>Here, select <code class="docutils literal notranslate"><span class="pre">New</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">3</span> <span class="pre">kernel</span></code> on the right upper corner.</p>
-<a class="reference internal image-reference" href="_images/pfep_anaconda_3_startNB.jpeg"><img alt="Screenshot Start Notebook" src="_images/pfep_anaconda_3_startNB.jpeg" style="width: 700px;" /></a>
-<p>A new window should open in the browser, which contains a <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">Notebook</span></code> with a box in which commands can be executed. Here, type <code class="docutils literal notranslate"><span class="pre">print(&quot;Hello</span> <span class="pre">world!&quot;)</span></code> and hit <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to execute the command. You should see something like this:</p>
-<a class="reference internal image-reference" href="_images/pfep_anaconda_4_nb_test.jpeg"><img alt="Screenshot Test Code" src="_images/pfep_anaconda_4_nb_test.jpeg" style="width: 700px;" /></a>
-</section>
-<section id="os-specific-installation-instructions">
-<h3>OS-specific installation instructions<a class="headerlink" href="#os-specific-installation-instructions" title="Permalink to this heading">#</a></h3>
-<p>Select the tab that corresponds to your operating system and follow the instructions therein.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-0">
-Windows</label><div class="sd-tab-content docutils">
-<p><strong>Python</strong></p>
-<ol class="arabic simple">
-<li><p>Go to the Anaconda website and follow the guidelines for the installation instrcutions: <a class="reference external" href="https://www.anaconda.com/docs/getting-started/miniconda/install#windows-installation">https://www.anaconda.com/docs/getting-started/miniconda/install#windows-installation</a> . Please read through the following points before installing!</p></li>
-<li><p>This will take you also to the download page on their website. Note: Please ignore the box on the top right that says “Download now. Get access in 30 seconds.”. Rather, go to the very bottom of the download page and click the button saying ‘Download Miniconda Installer’. Here, select on the right side the ‘Miniconda Installer’, download it and run it.</p></li>
-<li><p>The installation guideline webpage also notifies you that it makes sense to select the ‘Just Me …’ option, which means that miniconda is installed into your personal user account, and that it makes sense to select the ‘Create Shortcuts’ option (so you will find miniconda in your start menu).</p></li>
-<li><p>Please follow their suggestion to not select the option of adding miniconda to your PATH variable. For now, we will not do this.</p></li>
-</ol>
-<p><strong>PyCharm</strong></p>
-<ol class="arabic simple">
-<li><p>Go to <a class="reference external" href="https://www.jetbrains.com/pycharm/">https://www.jetbrains.com/pycharm/</a> and click the download button, then run the <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file.</p></li>
-<li><p>During installation, you have to allow PyCharm communication with local networks, but allowing access to public networks is not recommended.</p></li>
-<li><p>If you open PyCharm, an interactive tutorial is opened which allows you to get to know some basic functionality. Nothing speaks against walking through this tutorial.</p></li>
-<li><p>You can test if you can open a ‘jupyter notebook’ in PyCharm, by selecting ‘New …’ or ‘New File or Directory …’ from the File menu.</p></li>
-</ol>
-<p><strong>Selecting the Python Interpreter in PyCharm</strong></p>
-<ol class="arabic simple">
-<li><p>Open PyCharm.</p></li>
-<li><p>In PyCharm, go to the settings (in macOS found in the PyCharm menu entry, under windows found in the file menu). Here, select ‘Python’ and then ‘Interpreter’. Here, please click ‘Add Interpreter’ -&gt; ‘Add Local Interpreter …’ and then use the file browser to select your local ‘python.exe’ executable file, which you find in your ‘miniconda3’ installation. The location of this file was determined by you during the installation of miniconda, e.g. on my computer: ‘~\miniconda3\python.exe’. (As you may know, the tilde ‘~’ is a widely used shortcut that always refers to your own user directory.)</p></li>
-<li><p>You can now switch between python interpreters by clicking on a drop bown menu in the status line at the bottom of the PyCharm window, which in the very right corner displays the currently used python interpreter.</p></li>
-</ol>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-1">
-Linux</label><div class="sd-tab-content docutils">
-<p>(Note that I did not check the LINUX installation instructions as I have no LINUX machine available, but think that these should continue to work.)</p>
-<p><strong>Bash shell</strong></p>
-<p>You already have it!
-Depending on which version of Linux you’re running you may need to type <code class="docutils literal notranslate"><span class="pre">bash</span></code> inside the terminal to access it.
-To check whether this is necessary, follow these steps:</p>
-<ol class="arabic simple">
-<li><p>Open a terminal and type <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$SHELL</span></code>.
-If it reads <code class="docutils literal notranslate"><span class="pre">/bin/bash</span></code> then you are all set!
-If not, whenever the instructions read “open a terminal,” please assume you are to open a terminal, type <code class="docutils literal notranslate"><span class="pre">bash</span></code>, and then proceed with the instructions as specified.</p></li>
-</ol>
-<p><strong>Python</strong></p>
-<ol class="arabic">
-<li><p>Open a new terminal and type the following lines (separately) into the terminal, pressing <code class="docutils literal notranslate"><span class="pre">Enter</span></code> after each one:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span> wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
- bash Miniconda3-latest-Linux-x86_64.sh
-</pre></div>
-</div>
-</li>
-<li><p>A license agreement will be displayed and the bottom of the terminal will read <code class="docutils literal notranslate"><span class="pre">--More--</span></code>.
-Press <code class="docutils literal notranslate"><span class="pre">Enter</span></code> or the space bar until you are prompted with “Do you accept the license terms? [yes|no].”
-Type <code class="docutils literal notranslate"><span class="pre">yes</span></code> and then press <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></li>
-<li><p>The installation script will inform you that it is going to install into a default directory (e.g., <code class="docutils literal notranslate"><span class="pre">/home/$USER/miniconda3</span></code>).
-Leave this default and press <code class="docutils literal notranslate"><span class="pre">Enter</span></code>.</p></li>
-<li><p>When you are asked “Do you wish the installer to initialize Miniconda3 by running conda init? [yes|no],” type <code class="docutils literal notranslate"><span class="pre">yes</span></code> and press <code class="docutils literal notranslate"><span class="pre">Enter</span></code>.
-Exit the terminal once the installation has finished.</p></li>
-<li><p>Re-open a new terminal.
-Type <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">python</span></code> into the terminal and it should return a path (e.g., <code class="docutils literal notranslate"><span class="pre">/home/$USER/miniconda3/bin/python</span></code>).</p>
-<ul class="simple">
-<li><p>If you do not see a path like this then please try typing <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">init</span></code>, closing your terminal, and repeating this step.
-If your issue is still not resolved skip the following step and contact an instructor on the #help-installation channel of the BHS Slack.</p></li>
-</ul>
-</li>
-<li><p>Type the following to remove the installation script that was downloaded:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span> rm ./Miniconda3-latest-Linux-x86_64.sh
-</pre></div>
-</div>
-</li>
-</ol>
-<p><strong>PyCharm</strong></p>
-<ol class="arabic simple">
-<li><p>Check whether you find PyCharm in your Linux version’s packlage manager.</p></li>
-<li><p>If not, here is a description of how to install a standalone version of PyCharm under Linux: <a class="reference external" href="https://www.jetbrains.com/help/pycharm/installation-guide.html#standalone_linux">https://www.jetbrains.com/help/pycharm/installation-guide.html#standalone_linux</a> . Often, one can also find more specific descriptions for your LINUX on the internet.</p></li>
-<li><p>If you open PyCharm, an interactive tutorial is opened which allows you to get to know some basic functionality. Nothing speaks against walking through this tutorial.</p></li>
-<li><p>You can test if you can open a ‘jupyter notebook’ in PyCharm, by selecting ‘New …’ or ‘New File or Directory …’ from the File menu.</p></li>
-</ol>
-<p><strong>Selecting the Python Interpreter in PyCharm</strong></p>
-<ol class="arabic simple">
-<li><p>Open PyCharm.</p></li>
-<li><p>In PyCharm, go to the settings (in macOS found in the PyCharm menu entry, under windows found in the file menu). Here, select ‘Python’ and then ‘Interpreter’. Here, please click ‘Add Interpreter’ -&gt; ‘Add Local Interpreter …’ and then use the file browser to select your local ‘python.exe’ executable file, which you find in your ‘miniconda3’ installation. The location of this file was determined by you during the installation of miniconda, e.g. on my computer: ‘~\miniconda3\python.exe’. (As you may know, the tilde ‘~’ is a widely used shortcut that always refers to your own user directory.)</p></li>
-<li><p>You can now switch between python interpreters by clicking on a drop bown menu in the status line at the bottom of the PyCharm window, which in the very right corner displays the currently used python interpreter.</p></li>
-</ol>
-</div>
-<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-2">
-MacOs</label><div class="sd-tab-content docutils">
-<p><strong>Python / Miniconda</strong></p>
-<ol class="arabic simple">
-<li><p>There are two ways to install miniconda on macOS - one using a graphical installer (as with many other programs), one using commandline in the terminal. Both are described on the installation page of miniconda:</p></li>
-</ol>
-<p><a class="reference external" href="https://www.anaconda.com/docs/getting-started/miniconda/install#macos-linux-installation">https://www.anaconda.com/docs/getting-started/miniconda/install#macos-linux-installation</a></p>
-<p>The commandline installation procedures are described further down under ‘quickstart’. Please note that the code given there is for newer Macs that use the Apple Silicon processors (i.e., not Intel).</p>
-<ol class="arabic simple" start="2">
-<li><p>When using the graphical installer, you will be pointed to the download page on their website. Note: Please ignore the box on the top right that says “Download now. Get access in 30 seconds.” which suggests you to register with Anaconda. Rather, go to the very bottom of the download page and click the button saying ‘Download Miniconda Installer’. Here, select on the right side the correct ‘Miniconda Installer’ (Apple Silicon vs. Intel), download it and run it.</p></li>
-<li><p>The installation guideline webpage recommends to choose the option to install for all users, which will place the program in ‘/opt/miniconda3’.</p></li>
-</ol>
-<p><strong>PyCharm</strong></p>
-<ol class="arabic simple">
-<li><p>Go to <a class="reference external" href="https://www.jetbrains.com/pycharm/">https://www.jetbrains.com/pycharm/</a> and click the download button.</p></li>
-<li><p>Select the *.dmg Installation image that fits to your system - either Apple Silicon or Intel processor - and download it.</p></li>
-<li><p>Double click the dmg file and move PyCharm into your ‘Applications’ folder.</p></li>
-<li><p>If you open PyCharm, an interactive tutorial is opened which allows you to get to know some basic functionality. Nothing speaks against walking through this tutorial.</p></li>
-<li><p>You can test if you can open a ‘jupyter notebook’ in PyCharm, by selecting ‘New …’ or ‘New File or Directory …’ from the File menu.</p></li>
-</ol>
-<p><strong>Selecting the Python Interpreter in PyCharm</strong></p>
-<ol class="arabic simple">
-<li><p>Open PyCharm.</p></li>
-<li><p>In PyCharm, go to the settings (in macOS found in the PyCharm menu entry, under windows found in the file menu). Here, select ‘Python’ and then ‘Interpreter’. Here, please click ‘Add Interpreter’ -&gt; ‘Add Local Interpreter …’ and then use the file browser to select your local ‘python.exe’ executable file, which you find in your ‘miniconda3’ installation. The location of this file was determined by you during the installation of miniconda, e.g. on my computer: ‘~\miniconda3\python.exe’. (As you may know, the tilde ‘~’ is a widely used shortcut that always refers to your own user directory.)</p></li>
-<li><p>You can now switch between python interpreters by clicking on a drop bown menu in the status line at the bottom of the PyCharm window, which in the very right corner displays the currently used python interpreter.</p></li>
-</ol>
-</div>
-</div>
-<p><strong>Note</strong>: If the instructions aren’t working and you have spent more than 15-20 minutes troubleshooting on your own, please consider visiting the office hour offered for installation support. You will have received an email specifying when this happens.</p>
-</section>
-<section id="python-packages">
-<h3>Python Packages<a class="headerlink" href="#python-packages" title="Permalink to this heading">#</a></h3>
-<p>For the course, we will need a few python packages that we will add to our python installation. We will do this together in the next session.</p>
-</section>
-<section id="modern-web-browser">
-<h3>Modern web browser<a class="headerlink" href="#modern-web-browser" title="Permalink to this heading">#</a></h3>
-<p>Install Firefox or Chrome.
-(As of 2025, Safari did not work for what we plan to do.)
-Microsoft Edge is not modern, despite what Microsoft might try and otherwise tell you.</p>
+<p>To prepare for this week’s session, please install <a class="reference external" href="https://www.gitkraken.com/download/"><code class="docutils literal notranslate"><span class="pre">gitkraken</span></code></a>. <code class="docutils literal notranslate"><span class="pre">gitkraken</span></code> is a cross-platform installation of <code class="docutils literal notranslate"><span class="pre">git</span></code> that includes also the graphical <code class="docutils literal notranslate"><span class="pre">GitKraken</span> <span class="pre">Desktop</span></code> client. <code class="docutils literal notranslate"><span class="pre">GitKraken</span> <span class="pre">Desktop</span></code> is also free for working with local repositories and cloud-hosted public repositories - and therefore is a perfect starting point for our needs.</p>
 <p>Yeah, you did! Great job!</p>
 <p><img alt="logo" src="https://media1.tenor.com/images/d5ebabf248130ec3842ed3b8627fd4f2/tenor.gif?itemid=4770158" /><br />
 <sub><sup><sub><sup><a class="reference external" href="https://media1.tenor.com/images/d5ebabf248130ec3842ed3b8627fd4f2/tenor.gif?itemid=4770158">https://media1.tenor.com/images/d5ebabf248130ec3842ed3b8627fd4f2/tenor.gif?itemid=4770158</a></sup></sub></sup></sub></p>
-</section>
 </section>
 </section>
 
@@ -799,14 +594,7 @@ Microsoft Edge is not modern, despite what Microsoft might try and otherwise tel
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-things">General things</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-software">Required software</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#some-quick-general-notes-on-instructions">Some quick general notes on instructions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-anaconda">Installing Anaconda</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#os-specific-installation-instructions">OS-specific installation instructions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-packages">Python Packages</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modern-web-browser">Modern web browser</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-software">Required software</a></li>
 </ul>
   </nav></div>
 
