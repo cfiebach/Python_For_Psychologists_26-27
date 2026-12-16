@@ -31,6 +31,7 @@ chapters:
     - file: experiments/data_analysis.md
       sections: 
         - file: experiments/intro_psychopy_2_data_analysis.ipynb
+- file: intro_git
 - file: showcases/showcases.md
   sections:
     - file: showcases/python_numpy.ipynb
