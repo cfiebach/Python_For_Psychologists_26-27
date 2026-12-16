@@ -21,7 +21,7 @@ To prepare for this week's session, please install <a href="https://www.gitkrake
 Also, you need an `account` on the `github website`: Please go <a href="https://github.com/?locale=de-de" target="_blank" rel="noopener noreferrer">here</a> and sign up. Thank you! 
 
 
-Yeah, you did! Great job!
+Yeah, you did it! Great job!
 
 ![logo](https://media1.tenor.com/images/d5ebabf248130ec3842ed3b8627fd4f2/tenor.gif?itemid=4770158)\
 <sub><sup><sub><sup>https://media1.tenor.com/images/d5ebabf248130ec3842ed3b8627fd4f2/tenor.gif?itemid=4770158</sup></sub></sup></sub>
