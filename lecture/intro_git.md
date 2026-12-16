@@ -24,8 +24,7 @@ Yeah, you did! Great job!
 
 ## Materials 📓
 
-The contents of today's lecture can be found [here](https://m-earnest.github.io/GitHub_practice/content/github_tutorial.html).
-<a href="https://m-earnest.github.io/GitHub_practice/content/github_tutorial.html" target="_blank" rel="noopener noreferrer">here</a>
+The contents of today's lecture can be found <a href="https://m-earnest.github.io/GitHub_practice/content/github_tutorial.html" target="_blank" rel="noopener noreferrer">here</a>.
 
 
 
