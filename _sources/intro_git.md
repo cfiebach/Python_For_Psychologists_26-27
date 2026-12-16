@@ -13,7 +13,12 @@ Version control with git is a core step towards reproducible scientific computin
 
 ## Required software
 
-To prepare for this week's session, please install [`gitkraken`](https://www.gitkraken.com/download/). `gitkraken` is a cross-platform installation of `git` that includes also the graphical `GitKraken Desktop` client. `GitKraken Desktop` is also free for working with local repositories and cloud-hosted public repositories - and therefore is a perfect starting point for our needs. 
+To prepare for this week's session, please install <a href="https://www.gitkraken.com/download" target="_blank" rel="noopener noreferrer">GitKraken</a>. `GitKraken` is a cross-platform installation of `git` that includes also the graphical `GitKraken Desktop` client. `GitKraken Desktop` is also free for working with local repositories and cloud-hosted public repositories - and therefore is a perfect starting point for our needs. 
+
+
+## ToDo: Github account
+
+Also, you need an `account` on the `github website`: Please go <a href="https://github.com/?locale=de-de" target="_blank" rel="noopener noreferrer">here</a> and sign up. Thank you! 
 
 
 Yeah, you did! Great job!
