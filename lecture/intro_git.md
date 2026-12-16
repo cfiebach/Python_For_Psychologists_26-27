@@ -10,8 +10,8 @@ You'll find the (hopefully) comprehensive set of install instructions below. We 
 
 Don't worry, you got this!
 
-![logo](https://media1.tenor.com/images/f72cb542d6b3e3c3421889e0a3d9628d/tenor.gif?itemid=4533805)\
-<sub><sup><sub><sup>https://media1.tenor.com/images/f72cb542d6b3e3c3421889e0a3d9628d/tenor.gif?itemid=4533805</sup></sub></sup></sub>
+![logo](https://external-preview.redd.it/ppe1ehTd51d4XuJR5XNXTP5-wDTT6iUGUQXBVvVbYEw.gif?width=480&format=mp4&s=605a1538daaa2d0ca5c7d8ade1f8f840a943a0aa)\
+<sub><sup><sub><sup>https://external-preview.redd.it/ppe1ehTd51d4XuJR5XNXTP5-wDTT6iUGUQXBVvVbYEw.gif?width=480&format=mp4&s=605a1538daaa2d0ca5c7d8ade1f8f840a943a0aa</sup></sub></sup></sub>
 
 
 ## General things
