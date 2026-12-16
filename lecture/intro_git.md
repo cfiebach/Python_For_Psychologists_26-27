@@ -22,3 +22,11 @@ Yeah, you did! Great job!
 <sub><sup><sub><sup>https://media1.tenor.com/images/d5ebabf248130ec3842ed3b8627fd4f2/tenor.gif?itemid=4770158</sup></sub></sup></sub>
 
 
+## Materials 📓
+
+The contents of today's lecture can be found [here](https://m-earnest.github.io/GitHub_practice/content/github_tutorial.html).
+
+
+
+
+
