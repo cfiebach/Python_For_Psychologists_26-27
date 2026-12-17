@@ -37,11 +37,12 @@ You can use the following sections to navigate through the content of the lectur
    All things gotta start somewhere and using programming within research settings is no exception to
    that, but how?
 
-**Please do not look into the following links - there will definitively be changes here in the next weeks ...**
-
 * [Running experiments in Python](https://cfiebach.github.io/Python_For_Psychologists_26-27/experiments/experiments.html#)
 
    How can you use python to conduct experiments to acquire data from participants?
+
+
+**Please do not (yet) look into the following links - there will definitively be changes here in the next weeks ...**
 
 * [Data analyses in Python](https://cfiebach.github.io/Python_For_Psychologists_26-27/analyses/analyses.html)
 
